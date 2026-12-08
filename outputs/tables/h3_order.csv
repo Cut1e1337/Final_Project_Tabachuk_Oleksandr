@@ -1,0 +1,5 @@
+method,vs,mean_diff,n_better,n_repeats
+model_trees,instances,-0.3718797981483576,20,20
+model_trees,regression,-0.5817784006168846,20,20
+neural_nets,instances,-0.3280122959536499,20,20
+neural_nets,regression,-0.537910898422177,20,20

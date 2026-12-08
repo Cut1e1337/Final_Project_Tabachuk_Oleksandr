@@ -5,3 +5,5 @@ __pycache__/
 presentation/*_files/
 
 presentation/plotly.min.js
+
+presentation/speech.md

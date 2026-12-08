@@ -1,0 +1,22 @@
+car_name,year,cylinders,origin_name,horsepower,тип
+ford pinto,1971,4,США,84.0,пропуск потужності (заповнено)
+ford maverick,1974,6,США,100.0,пропуск потужності (заповнено)
+renault lecar deluxe,1980,4,Європа,76.0,пропуск потужності (заповнено)
+ford mustang cobra,1980,4,США,84.0,пропуск потужності (заповнено)
+renault 18i,1981,4,Європа,76.0,пропуск потужності (заповнено)
+amc concord dl,1982,4,США,84.0,пропуск потужності (заповнено)
+volkswagen rabbit custom diesel,1978,4,Європа,48.0,дизель
+mercedes benz 300d,1979,5,Європа,77.0,дизель
+vw rabbit c (diesel),1980,4,Європа,48.0,дизель
+vw dasher (diesel),1980,4,Європа,48.0,дизель
+audi 5000s (diesel),1980,5,Європа,67.0,дизель
+mercedes-benz 240d,1980,4,Європа,67.0,дизель
+peugeot 505s turbo diesel,1981,4,Європа,80.0,дизель
+volvo diesel,1981,6,Європа,76.0,дизель
+oldsmobile cutlass ciera (diesel),1982,6,США,85.0,дизель
+mazda glc,1980,4,Японія,65.0,найбільше mpg
+honda civic 1500 gl,1980,4,Японія,67.0,найбільше mpg
+vw rabbit c (diesel),1980,4,Європа,48.0,найбільше mpg
+hi 1200d,1970,8,США,193.0,найменше mpg
+ford f250,1970,8,США,215.0,найменше mpg
+chevy c20,1970,8,США,200.0,найменше mpg

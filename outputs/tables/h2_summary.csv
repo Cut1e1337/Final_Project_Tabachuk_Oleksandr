@@ -1,0 +1,4 @@
+base,composite,mean_diff,n_better,n_significant,median_p,n_repeats
+regression,regression+inst,-0.5302299351405106,20,20,0.00012221358647441512,20
+model_trees,model_trees+inst,-0.02013810112180007,12,0,0.39423903377424535,20
+neural_nets,neural_nets+inst,-0.13356745930034108,20,10,0.05277891335234954,20

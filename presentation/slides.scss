@@ -1,0 +1,76 @@
+/*-- scss:defaults --*/
+$navy: #1f2a44;
+$accent: #d1495b;
+$muted: #6b7385;
+$light: #f4f5f8;
+
+$body-bg: #ffffff;
+$body-color: #2b2f3a;
+$link-color: $navy;
+$font-family-sans-serif: "Segoe UI", "Inter", Roboto, "Helvetica Neue", Arial, sans-serif;
+$presentation-heading-font: "Segoe UI Semibold", "Segoe UI", "Inter", Roboto, Arial, sans-serif;
+$presentation-heading-color: $navy;
+$presentation-heading-font-weight: 700;
+$presentation-font-size-root: 30px;   // текст ≥ 24 px
+$presentation-h2-font-size: 1.4em;    // заголовок ≈ 42 px
+
+/*-- scss:rules --*/
+.reveal .slides section:not(#title-slide) > h2 {
+  padding-left: .5em;
+  border-left: .2em solid $accent;
+  margin-bottom: .5em;
+  line-height: 1.15;
+}
+
+#title-slide {
+  text-align: left;
+  .title { font-size: 1.9em; color: $navy; line-height: 1.12; margin-bottom: .4em; }
+  .subtitle { color: $muted; font-size: .9em; font-weight: 500; }
+  .quarto-title-authors { justify-content: flex-start; margin-top: 1.2em; }
+  .quarto-title-author-name { color: $muted; font-size: .85em; }
+  .date { color: $muted; font-size: .8em; }
+}
+#title-slide::before {
+  content: ""; display: block; width: 3em; height: .2em;
+  background: $accent; border-radius: 2px; margin-bottom: .8em;
+}
+
+/* таблиці */
+.reveal table {
+  font-size: .72em;
+  border-collapse: collapse;
+  margin: 0 auto;
+  th { background: $navy; color: #fff; font-weight: 600; border: none; padding: .35em .6em; }
+  td { border-bottom: 1px solid #e3e6ee; padding: .28em .6em; }
+  tbody tr:nth-child(even) td { background: $light; }
+}
+.reveal table .ok  { color: #2a7d4f; font-weight: 700; }
+.reveal table .bad { color: $accent; font-weight: 700; }
+
+/* речення-висновок унизу слайда */
+.takeaway {
+  position: absolute; left: 0; right: 0; bottom: 1.5em;
+  background: rgba($accent, .07);
+  border-left: 5px solid $accent;
+  border-radius: 6px;
+  padding: .3em .7em;
+  font-size: .8em;
+}
+/* рядок джерела */
+.src {
+  position: absolute; left: 0; right: 0; bottom: .2em;
+  font-size: .58em; color: $muted;
+}
+
+.reveal .hyp {
+  background: $light; border-radius: 8px; padding: .25em .6em; margin: .25em 0;
+  font-size: .8em; border-left: 5px solid $navy;
+}
+.reveal .hyp.no { border-left-color: $accent; }
+.reveal .hyp b.v { float: right; }
+
+.reveal .small { font-size: .72em; color: $muted; }
+.reveal .slide-number { color: $muted; background: transparent; }
+.reveal .progress { color: $accent; }
+.reveal ul { margin-top: .2em; }
+.reveal li { margin-bottom: .25em; }
