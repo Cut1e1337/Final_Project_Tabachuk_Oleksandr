@@ -1,0 +1,3 @@
+data/raw/** -text
+*.ipynb -text
+

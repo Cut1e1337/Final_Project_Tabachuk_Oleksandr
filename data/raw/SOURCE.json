@@ -1,0 +1,12 @@
+{
+  "dataset": "Auto MPG (UCI Machine Learning Repository, id 9)",
+  "creator": "R. Quinlan (1993), дані CMU StatLib / 1983 ASA Data Exposition",
+  "doi": "10.24432/C5859H",
+  "license": "CC BY 4.0",
+  "url": "https://archive.ics.uci.edu/static/public/9/auto+mpg.zip",
+  "downloaded_utc": "2026-12-08T21:34:59+00:00",
+  "sha256": {
+    "auto-mpg.data": "48b830e11feee5572525f8f1691ddb9d38d3d7b7063edcd8fca672c2a5e17d8d",
+    "auto-mpg.names": "f6ac336f3b11955d71adee2100faf30f8c1be20e6727476836d437d35804599c"
+  }
+}
