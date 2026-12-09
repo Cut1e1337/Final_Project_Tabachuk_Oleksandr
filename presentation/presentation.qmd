@@ -32,7 +32,6 @@ from IPython.display import HTML
 T = "../outputs/tables/"
 facts = pd.read_csv(T + "facts.csv").set_index("key")["value"]
 t1 = pd.read_csv(T + "replication_table1.csv").set_index("method")
-t2 = pd.read_csv(T + "replication_table2.csv").set_index("method")
 h2s = pd.read_csv(T + "h2_summary.csv").set_index("composite")
 alt2 = pd.read_csv(T + "h2_alternative_average.csv").set_index("variant")["mae"]
 h3t = pd.read_csv(T + "h3_order.csv")
@@ -41,18 +40,12 @@ reg = pd.read_csv(T + "reg_main.csv")
 regw = pd.read_csv(T + "reg_main_wide.csv")
 prac = pd.read_csv(T + "reg_practical.csv").set_index("what")
 path = pd.read_csv(T + "reg_origin_path.csv")
-vif = pd.read_csv(T + "vif.csv")
-diag = pd.read_csv(T + "reg_diagnostics.csv").iloc[0]
-resid = pd.read_csv(T + "reg_resid.csv")
 rob = pd.read_csv(T + "robustness.csv")
 perm = pd.read_csv(T + "placebo_permutation_draws.csv")
 perm_s = pd.read_csv(T + "placebo_permutation.csv").iloc[0]
 noise = pd.read_csv(T + "placebo_noise.csv").iloc[0]
-het = pd.read_csv(T + "heterogeneity.csv")
-het_o = pd.read_csv(T + "heterogeneity_by_origin.csv")
 verd = pd.read_csv(T + "verdict.csv").set_index("hypothesis")
 corr = pd.read_csv(T + "corr.csv").set_index("var")
-ov = pd.read_csv(T + "original_vs_ours.csv")
 df = pd.read_csv("../data/processed/auto_mpg_clean.csv")
 
 NAVY, ACCENT, GREY, LIGHT = "#1f2a44", "#d1495b", "#9aa1ad", "#d5d9e1"
@@ -142,7 +135,7 @@ table(d, ".6em")
 ::::
 
 ::: {.takeaway}
-Перевіряємо таблицю 1 (і таблицю 2 — у backup); головне твердження — композит кращий за регресію.
+Перевіряємо таблицю 1; головне твердження — композит кращий за регресію.
 :::
 
 ::: {.src}
@@ -259,7 +252,7 @@ R² лінійної залежності від маси: `{python} n(corr.loc[
 
 Перехід: Як ми порівнюємо.
 
-Якщо запитають: «Що ще не так з даними?» — Економність каталожна, а не реальна; частина авто — пікапи (hi 1200d, chevy c20) — вони дають найбільші залишки (backup B3).
+Якщо запитають: «Що ще не так з даними?» — Економність каталожна, а не реальна; частина авто — пікапи (hi 1200d, chevy c20) — вони дають найбільші залишки.
 :::
 
 ## Порівнюємо методи на тих самих блоках, а авто — однакового року, потужності й регіону
@@ -553,132 +546,7 @@ HTML(html)
 
 Наголос: це асоціації на каталожних даних — не причинні ефекти.
 
-Перехід: Дякую! Готовий відповісти на запитання; відповіді на найімовірніші — у резервних слайдах.
+Перехід: Дякую! Готовий відповісти на запитання.
 
 Якщо запитають: «То реплікація вдалася?» — Висновок статті — так; точні числа — частково, за заздалегідь записаним критерієм 5 з 8 замість 6.
-:::
-
-## Backup: індекс очікуваних запитань
-
-| Запитання | Слайд |
-|---|---|
-| Чим ваші дані й методи відрізняються від оригіналу? | B1 «Оригінал vs ми» |
-| А таблиця 2 (відносна похибка)? | B2 |
-| Чи виконуються припущення OLS? Мультиколінеарність? | B3 Діагностика, VIF |
-| Чи однаковий зв'язок маси для регіонів і до / після CAFE? | B4 Неоднорідність |
-| Звідки література і чи перевірено посилання? | B5 Література |
-
-::: {.notes}
-Сказати: Цей слайд — навігація: по запитанню переходжу на відповідний резервний слайд.
-:::
-
-## B1. «Оригінал vs ми»: дані й схема ті самі, відрізняються реалізації M5 і мережі
-
-```{python}
-table(ov, ".6em")
-```
-
-::: {.src}
-Файл: original_vs_ours.csv
-:::
-
-::: {.notes}
-Якщо запитають: Найбільша відмінність — обробка 6 пропусків потужності: в оригіналі методи працюють з невідомими значеннями, ми заповнили медіаною. Перевірка без цих 6 авто — у таблиці стійкості.
-:::
-
-## B2. Таблиця 2: наша відносна похибка нижча для всіх методів, крім мережі; порядок той самий
-
-```{python}
-d = t2.reset_index()
-fig = go.Figure()
-fig.add_bar(x=d.label, y=d.rel_error_original, name="Оригінал", marker_color=LIGHT, text=[n(v, 1) for v in d.rel_error_original],
-            textposition="outside")
-fig.add_bar(x=d.label, y=d.rel_error, name="Ми", marker_color=NAVY, text=[n(v, 1) for v in d.rel_error], textposition="outside")
-layout(fig, h=420, barmode="group", showlegend=True, legend=dict(orientation="h", x=0, y=1.08), yaxis_title="відносна похибка, %",
-       yaxis_range=[0, 27])
-fig.update_xaxes(tickfont=dict(size=15))
-show(fig)
-```
-
-::: {.src}
-Відносна похибка = дисперсія залишків / дисперсія mpg, %. Дані: UCI, N = 398; 20 × 10-fold CV. Файл: replication_table2.csv
-:::
-
-::: {.notes}
-Якщо запитають: Різниця найбільша для 3-NN і композитів, як і в таблиці 1; мережа — `{python} n(t2.loc["neural_nets","rel_error"], 1)` проти `{python} n(t2.loc["neural_nets","rel_error_original"], 1)` %.
-:::
-
-## B3. Діагностика: залишки неоднорідні (тому HC3), найбільший — пікап; VIF ≤ `{python} n(vif.vif.max(), 1)`
-
-```{python}
-fig = make_subplots(rows=1, cols=2, column_widths=[0.55, 0.45], horizontal_spacing=0.24)
-for dz, color in [(0, LIGHT), (1, ACCENT)]:
-    d = resid[resid.diesel == dz]
-    fig.add_scatter(x=d.fitted, y=d.resid, mode="markers", marker=dict(size=8, color=color), row=1, col=1)
-big = resid.loc[resid.resid.abs().nlargest(2).index]
-for _, rw in big.iterrows():
-    fig.add_annotation(x=rw.fitted, y=rw.resid, text=rw.car_name, showarrow=False, xanchor="right", xshift=-10,
-                       font=dict(size=16), row=1, col=1)
-fig.add_hline(y=0, line_color=NAVY, row=1, col=1)
-v = vif.sort_values("vif")
-fig.add_bar(y=v.label, x=v.vif, orientation="h", marker_color=GREY, text=[n(x, 1) for x in v.vif], textposition="outside",
-            row=1, col=2)
-layout(fig, h=420)
-fig.update_xaxes(title_text="прогноз, л/100 км", row=1, col=1)
-fig.update_yaxes(title_text="залишок", row=1, col=1)
-fig.update_xaxes(title_text="VIF", range=[0, 7], row=1, col=2)
-show(fig)
-```
-
-::: {.src}
-Модель 3, N = 398; червоні — дизелі (залишки нижче нуля). Бройш–Паган p `{python} "< 0,001" if diag.breusch_pagan_p < 0.001 else "= " + n(diag.breusch_pagan_p, 3)`. Файли: reg_resid.csv, vif.csv, reg_diagnostics.csv
-:::
-
-::: {.notes}
-Якщо запитають: Розкид залишків зростає з прогнозом — тому HC3. Найбільші додатні залишки — пікапи hi 1200d і chevy c20 1970 р., дизелі систематично нижче. Мультиколінеарність у головній моделі помірна (VIF < 5), бо об'єм і циліндри ми туди не включали.
-:::
-
-## B4. Неоднорідність: нахил маси для регіонів статистично не відрізняється; після 1978 р. трохи менший
-
-```{python}
-d = het_o
-fig = go.Figure(go.Bar(x=d.origin, y=d.coef, marker_color=[NAVY, GREY, ACCENT], text=[n(v) for v in d.coef], textposition="inside",
-                       insidetextanchor="start", textfont=dict(color="white"),
-                       error_y=dict(type="data", symmetric=False, array=d.ci_high - d.coef, arrayminus=d.coef - d.ci_low, thickness=2)))
-layout(fig, h=340, yaxis_title="л/100 км на 100 кг", yaxis_range=[0, 1.05])
-wp = het.query("term == 'w100:post78'").iloc[0]
-yp = het.query("term == 'yr:post78'").iloc[0]
-show(fig)
-```
-
-::: {.takeaway}
-Маса × після 1978: `{python} n(wp.coef)` [`{python} n(wp.ci_low)`; `{python} n(wp.ci_high)`]; рік × після 1978: `{python} n(yp.coef)` [`{python} n(yp.ci_low)`; `{python} n(yp.ci_high)`] — прискорення тренду після CAFE не доведено.
-:::
-
-::: {.src}
-Окремі моделі для регіонів (маса + рік + потужність), OLS, HC3; взаємодії — у повній моделі. Файли: heterogeneity_by_origin.csv, heterogeneity.csv
-:::
-
-::: {.notes}
-Якщо запитають: Взаємодії маса × Європа і маса × Японія незначущі (p = 0,37 і 0,25); у Японії мало авто, тому ДІ широкий.
-:::
-
-## B5. Література: оригінал, його методи і економічний контекст
-
-| Робота | Роль | Перевірено |
-|---|---|---|
-| Quinlan (1993), ICML, 236–243 | Оригінал, табл. 1–2 | повний текст |
-| Kibler, Aha, Albert (1989), *Comput. Intelligence* 5(2) | Метод сусідів для числової цілі | анотація, препринт |
-| Wang & Witten (1997), ECML poster | Реконструкція M5 (M5′) | анотація |
-| Knittel (2011), *AER* 101(7) | Компроміс маса / потужність / економність | анотація |
-| Greene (1998), *Energy Policy* 26(8) | Чому працював CAFE | анотація |
-
-: {tbl-colwidths="[42,38,20]"}
-
-::: {.src}
-Повні посилання й DOI: docs/literature.md
-:::
-
-::: {.notes}
-Якщо запитають: Повний текст я читав лише в оригіналі; для інших — анотації і бібліографічні записи, це чесно вказано в колонці «Перевірено».
 :::
